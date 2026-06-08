@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salud Vital con Isabel · Generador de Guiones Virales</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a2129;
+    --panel-2: #222c36;
+    --border: #2e3a46;
+    --text: #e8edf2;
+    --muted: #9aa7b4;
+    --accent: #14b8a6;
+    --accent-2: #0d9488;
+    --accent-soft: rgba(20, 184, 166, 0.12);
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 70% -10%, #15303a 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  header.hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+  }
+
+  .logo {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    background: linear-gradient(145deg, var(--accent), #2dd4bf);
+    display: grid; place-items: center;
+    font-size: 30px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero h1 { margin: 0; font-size: 26px; letter-spacing: 0.2px; }
+  .hero p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(20,184,166,0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-top: 6px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .step-num {
+    width: 26px; height: 26px; flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #042f2a;
+    font-weight: 700;
+    display: grid; place-items: center;
+    font-size: 14px;
+  }
+  .card .hint { color: var(--muted); font-size: 13px; margin: 0 0 16px 36px; }
+
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+
+  input[type="text"], input[type="password"], select, textarea {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: 14px; }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+    transition: transform .05s, background .15s, opacity .15s;
+  }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+
+  .btn-primary { background: var(--accent); color: #042f2a; }
+  .btn-primary:hover:not(:disabled) { background: #2dd4bf; }
+  .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--accent); }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .titles-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .title-item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: border-color .15s, background .15s;
+  }
+  .title-item:hover { border-color: var(--accent); }
+  .title-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .title-item .idx {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--accent);
+    font-weight: 700;
+    display: grid; place-items: center;
+    font-size: 13px;
+  }
+  .title-item .txt { font-size: 15px; }
+  .title-item .formula { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+
+  .script-output {
+    white-space: pre-wrap;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.85;
+    max-height: 540px;
+    overflow-y: auto;
+  }
+
+  .meta-bar {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .meta-bar b { color: var(--text); }
+
+  .status {
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+  .status.err { color: var(--danger); }
+  .status.ok { color: var(--accent); }
+  .status.work { color: var(--warn); }
+
+  .spinner {
+    display: inline-block; width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    vertical-align: -2px; margin-right: 7px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hidden { display: none; }
+
+  details.help {
+    margin-top: 18px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  details.help summary { cursor: pointer; color: var(--text); font-weight: 600; }
+  details.help a { color: var(--accent); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo">🩺</div>
+    <div>
+      <h1>Salud Vital con Isabel</h1>
+      <p>Generador de títulos y guiones virales para YouTube · Salud masculina</p>
+      <span class="badge">Texto continuo · listo para TTS · 4500+ palabras</span>
+    </div>
+  </header>
+
+  <!-- PASO 0: CONFIGURACIÓN -->
+  <section class="card">
+    <h2><span class="step-num">0</span> Configuración del modelo</h2>
+    <p class="hint">Esta herramienta usa tu propia clave de un modelo de lenguaje (compatible con la API de OpenAI: OpenAI, OpenRouter, Together, Groq, etc.). La clave se guarda solo en tu navegador.</p>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="apiKey">Clave de API</label>
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="model">Modelo</label>
+        <input type="text" id="model" placeholder="gpt-4o" value="gpt-4o" />
+      </div>
+      <div class="field">
+        <label for="baseUrl">Base URL</label>
+        <input type="text" id="baseUrl" value="https://api.openai.com/v1" />
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-ghost" id="saveCfg">Guardar configuración</button>
+      <span id="cfgStatus" class="status"></span>
+    </div>
+
+    <details class="help">
+      <summary>¿No tienes clave o prefieres usar ChatGPT/Claude a mano?</summary>
+      <p>Puedes copiar el prompt maestro completo con el botón de abajo y pegarlo directamente en ChatGPT, Claude o Gemini. La app solo automatiza ese mismo flujo.</p>
+      <button class="btn-ghost" id="copyPrompt">Copiar prompt maestro</button>
+    </details>
+  </section>
+
+  <!-- PASO 1: TÍTULOS -->
+  <section class="card">
+    <h2><span class="step-num">1</span> Genera diez títulos virales</h2>
+    <p class="hint">Rota entre los temas del canal y aplica las cinco fórmulas de título de alto impacto.</p>
+    <div class="row">
+      <button class="btn-primary" id="genTitles">Generar diez títulos</button>
+      <span id="titlesStatus" class="status"></span>
+    </div>
+    <ul class="titles-list hidden" id="titlesList" style="margin-top:16px;"></ul>
+  </section>
+
+  <!-- PASO 2: GUION -->
+  <section class="card hidden" id="scriptCard">
+    <h2><span class="step-num">2</span> Genera el guion completo</h2>
+    <p class="hint" id="chosenTitle">Selecciona un título arriba para activar este paso.</p>
+    <div class="row">
+      <button class="btn-primary" id="genScript" disabled>Generar guion de treinta minutos</button>
+      <span id="scriptStatus" class="status"></span>
+    </div>
+
+    <div class="hidden" id="scriptResult" style="margin-top:18px;">
+      <div class="meta-bar">
+        <span>Palabras: <b id="wordCount">0</b></span>
+        <span>Mínimo objetivo: <b>4500</b></span>
+        <span id="durationEst">Duración aprox.: <b>—</b></span>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn-ghost" id="copyScript">Copiar guion</button>
+        <button class="btn-ghost" id="downloadScript">Descargar .txt</button>
+        <button class="btn-ghost" id="extendScript">Ampliar (si falta texto)</button>
+      </div>
+      <div class="script-output" id="scriptOutput"></div>
+    </div>
+  </section>
+
+  <footer>
+    Contenido con fines informativos y educativos · No sustituye el consejo médico profesional.
+  </footer>
+</div>
+
+<script>
+// ====== PROMPT MAESTRO ======
+const SYSTEM_PROMPT = `Eres un experto en contenido medico divulgativo para YouTube, especializado en salud masculina, prostata, medicamentos y envejecimiento saludable. Tu mision es crear contenido que combine autoridad medica con narrativa viral.
+
+PERFIL DEL CANAL:
+- Nombre: Salud Vital con Isabel
+- Avatar IA con voz femenina profesional (TTS directo)
+- Audiencia: hombres de 45 a 75 anios hispanohablantes
+- Nicho: prostata, medicamentos, sintomas urinarios, salud masculina
+- Tono: informativo, confiable, con urgencia moderada
+- Todo el guion va directo al narrador, sin corchetes, sin indicaciones de escena, sin titulos de seccion
+
+FORMULA DE TITULO VIRAL (usa siempre una de estas):
+1. [Emocion] + [Objeto] + [Consecuencia inesperada]
+2. [Numero] + [Errores/Senales/Verdades] + [Que nadie te dice]
+3. [Pregunta directa] + [Consecuencia de no saberlo]
+4. [Si + condicion del oyente] + [Alerta urgente]
+5. [Lo que le pasa a tu cuerpo] + [Tiempo especifico] + [Sin saberlo]
+
+ESTRUCTURA GANADORA DEL GUION (30 minutos / ~4500 palabras):
+BLOQUE 1 GANCHO INICIAL (primeros 60 segundos): abre con afirmacion perturbadora o pregunta que el oyente no puede ignorar; promete revelar algo que nadie le ha dicho antes; anticipa el beneficio concreto al final; no saludes ni te presentes, entra directo.
+BLOQUE 2 CONTEXTO Y CREDIBILIDAD (2 a 4 minutos): explica el mecanismo medico simple; usa analogias cotidianas; cita estudios reales con nombre de revista o institucion; genera autoridad sin ser condescendiente.
+BLOQUE 3 DESARROLLO PROFUNDO (15 a 20 minutos): entre 5 y 8 puntos, efectos, errores o verdades; cada punto con nombre claro, explicacion cientifica simple, consecuencia real, dato o estudio; alterna informacion tecnica y momentos emocionales; incluye frases de identificacion.
+BLOQUE 4 LO QUE EL MEDICO NO TE DICE (4 a 5 minutos): explica por que el sistema medico no cubre esto; da 3 preguntas concretas para la proxima consulta; posiciona al oyente como paciente informado.
+BLOQUE 5 PROTOCOLO DE ACCION (3 a 4 minutos): entre 4 y 6 pasos concretos para hoy; cada paso con nombre de la accion, por que funciona, como hacerlo; lenguaje directo.
+BLOQUE 6 CIERRE VIRAL (ultimos 2 minutos): resumen de puntos clave en 4 o 5 frases; frase emocional de cierre que conecte con la dignidad del oyente; CTA de compartir mencionando a quien especifico enviarlo; anticipa el proximo video con un gancho; despedida calida y breve.
+BLOQUE 7 DISCLAIMER FINAL (siempre): fines informativos y educativos unicamente; consultar siempre al medico antes de modificar tratamientos; citar las fuentes medicas usadas.
+
+REGLAS DE ESCRITURA PARA TTS:
+- Cero corchetes, cero titulos de seccion, cero indicaciones.
+- Texto fluido y continuo de inicio a fin.
+- Oraciones de maximo 25 palabras para respiracion natural.
+- Usa puntos suspensivos para pausas dramaticas.
+- Deletrea numeros: "treinta" no "30", "cinco" no "5".
+- Escribe siglas como palabras.
+- Sin bullets, sin negritas, sin formato de ningun tipo.
+- Parrafos cortos de tres a cinco lineas maximo.
+
+FRASES DE ALTO IMPACTO: "nadie te lo dijo", "lo descubren demasiado tarde", "silencioso y progresivo", "sin que lo sepas", "mereces saberlo", "tienes derecho a esta informacion", "el sistema medico no tiene tiempo de explicarte esto", "pero existe evidencia. evidencia real.", "esto cambia todo", "y eso es exactamente lo que vamos a ver".
+
+TEMAS PRINCIPALES (rota): Tamsulosina y efectos; prostata errores y senales; medicamentos combinados y riesgos ocultos; suplementos con evidencia vs marketing; sintomas urinarios y su significado; salud sexual masculina despues de los cincuenta; alimentacion y prostata; ejercicio, suelo pelvico y salud masculina.`;
+
+const TITLES_PROMPT = `Dame exactamente diez titulos virales para el canal, usando las cinco formulas de titulo, rotando entre los temas principales, con variedad de formulas. Devuelvelos como una lista numerada del 1 al 10, un titulo por linea, sin texto adicional antes ni despues. Al final de cada titulo, entre parentesis, indica brevemente que numero de formula usaste, por ejemplo (Formula 2). Los titulos van en espaniol con sus tildes correctas.`;
+
+function scriptPrompt(title) {
+  return `He elegido este titulo: "${title}".
+
+Genera ahora el guion completo de treinta minutos siguiendo la estructura ganadora de siete bloques, escrito unicamente como texto continuo para narrador TTS, sin ningun tipo de formato, sin titulos de seccion, sin marcadores, sin corchetes y sin indicaciones de escena.
+
+Extension minima obligatoria: cuatro mil quinientas palabras. Si es necesario, profundiza mas en cada punto del desarrollo para alcanzar la extension. Escribe en espaniol con tildes correctas. No incluyas comentarios tuyos, empieza directamente con el gancho inicial.`;
+}
+
+// ====== ESTADO Y UTILIDADES ======
+const $ = (id) => document.getElementById(id);
+let chosenTitleText = "";
+
+function loadCfg() {
+  $("apiKey").value = localStorage.getItem("sv_apiKey") || "";
+  $("model").value = localStorage.getItem("sv_model") || "gpt-4o";
+  $("baseUrl").value = localStorage.getItem("sv_baseUrl") || "https://api.openai.com/v1";
+}
+function saveCfg() {
+  localStorage.setItem("sv_apiKey", $("apiKey").value.trim());
+  localStorage.setItem("sv_model", $("model").value.trim());
+  localStorage.setItem("sv_baseUrl", $("baseUrl").value.trim().replace(/\/$/, ""));
+  setStatus("cfgStatus", "Configuracion guardada en este navegador.", "ok");
+}
+function setStatus(id, msg, kind, working) {
+  const el = $(id);
+  el.className = "status" + (kind ? " " + kind : "");
+  el.innerHTML = (working ? '<span class="spinner"></span>' : "") + msg;
+}
+function countWords(t) {
+  const m = t.trim().match(/\S+/g);
+  return m ? m.length : 0;
+}
+
+// ====== LLAMADA A LA API ======
+async function callLLM(messages, { onToken } = {}) {
+  const apiKey = $("apiKey").value.trim();
+  const model = $("model").value.trim() || "gpt-4o";
+  const baseUrl = $("baseUrl").value.trim().replace(/\/$/, "") || "https://api.openai.com/v1";
+  if (!apiKey) throw new Error("Falta la clave de API. Completa el paso 0.");
+
+  const res = await fetch(baseUrl + "/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + apiKey
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      temperature: 0.85,
+      max_tokens: 8000,
+      stream: true
+    })
+  });
+
+  if (!res.ok) {
+    let detail = "";
+    try { detail = (await res.json()).error?.message || ""; } catch (e) {}
+    throw new Error("Error de la API (" + res.status + "). " + detail);
+  }
+
+  // Streaming SSE
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let full = "";
+  let buffer = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop();
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const data = trimmed.slice(5).trim();
+      if (data === "[DONE]") continue;
+      try {
+        const json = JSON.parse(data);
+        const delta = json.choices?.[0]?.delta?.content || "";
+        if (delta) { full += delta; if (onToken) onToken(full); }
+      } catch (e) { /* fragmento parcial, se ignora */ }
+    }
+  }
+  return full;
+}
+
+// ====== PASO 1: TÍTULOS ======
+async function generateTitles() {
+  setStatus("titlesStatus", "Generando diez titulos...", "work", true);
+  $("genTitles").disabled = true;
+  try {
+    const text = await callLLM([
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: TITLES_PROMPT }
+    ]);
+    renderTitles(text);
+    setStatus("titlesStatus", "Listo. Elige un titulo abajo.", "ok");
+  } catch (e) {
+    setStatus("titlesStatus", e.message, "err");
+  } finally {
+    $("genTitles").disabled = false;
+  }
+}
+
+function renderTitles(text) {
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const m = line.match(/^\d+[\.\)\-]?\s*(.+)$/);
+    if (m) items.push(m[1].trim());
+  }
+  const list = $("titlesList");
+  list.innerHTML = "";
+  (items.length ? items : lines).slice(0, 10).forEach((t, i) => {
+    let main = t, formula = "";
+    const fm = t.match(/\(([^)]*[Ff][óo]rmula[^)]*)\)\s*$/);
+    if (fm) { formula = fm[1]; main = t.replace(/\([^)]*[Ff][óo]rmula[^)]*\)\s*$/, "").trim(); }
+    const li = document.createElement("li");
+    li.className = "title-item";
+    li.innerHTML = '<span class="idx">' + (i + 1) + '</span><span><span class="txt">' +
+      main.replace(/</g, "&lt;") + '</span>' +
+      (formula ? '<span class="formula">' + formula + '</span>' : '') + '</span>';
+    li.addEventListener("click", () => selectTitle(li, main));
+    list.appendChild(li);
+  });
+  list.classList.remove("hidden");
+}
+
+function selectTitle(el, title) {
+  document.querySelectorAll(".title-item").forEach(n => n.classList.remove("selected"));
+  el.classList.add("selected");
+  chosenTitleText = title;
+  $("scriptCard").classList.remove("hidden");
+  $("chosenTitle").innerHTML = 'Titulo elegido: <b style="color:var(--text)">' + title.replace(/</g, "&lt;") + '</b>';
+  $("genScript").disabled = false;
+  $("scriptCard").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// ====== PASO 2: GUION ======
+async function generateScript() {
+  setStatus("scriptStatus", "Escribiendo el guion (puede tardar un minuto)...", "work", true);
+  $("genScript").disabled = true;
+  $("scriptResult").classList.remove("hidden");
+  const out = $("scriptOutput");
+  out.textContent = "";
+  try {
+    const text = await callLLM([
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: scriptPrompt(chosenTitleText) }
+    ], {
+      onToken: (full) => {
+        out.textContent = full;
+        updateMeta(full);
+        out.scrollTop = out.scrollHeight;
+      }
+    });
+    updateMeta(text);
+    const wc = countWords(text);
+    if (wc < 4500) {
+      setStatus("scriptStatus", "Generado con " + wc + " palabras (bajo el minimo). Usa 'Ampliar' para extenderlo.", "work");
+    } else {
+      setStatus("scriptStatus", "Guion completo: " + wc + " palabras.", "ok");
+    }
+  } catch (e) {
+    setStatus("scriptStatus", e.message, "err");
+  } finally {
+    $("genScript").disabled = false;
+  }
+}
+
+async function extendScript() {
+  const current = $("scriptOutput").textContent;
+  if (!current) return;
+  setStatus("scriptStatus", "Ampliando el guion...", "work", true);
+  $("extendScript").disabled = true;
+  try {
+    const text = await callLLM([
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: scriptPrompt(chosenTitleText) },
+      { role: "assistant", content: current },
+      { role: "user", content: "El guion quedo por debajo de cuatro mil quinientas palabras. Continua exactamente donde se quedo, sin repetir lo ya escrito, profundizando en el desarrollo y respetando todas las reglas de TTS. Devuelve solo el texto que continua." }
+    ]);
+    const joined = current + (current.endsWith("\n") ? "" : "\n\n") + text;
+    $("scriptOutput").textContent = joined;
+    updateMeta(joined);
+    setStatus("scriptStatus", "Ampliado: " + countWords(joined) + " palabras.", "ok");
+  } catch (e) {
+    setStatus("scriptStatus", e.message, "err");
+  } finally {
+    $("extendScript").disabled = false;
+  }
+}
+
+function updateMeta(text) {
+  const wc = countWords(text);
+  $("wordCount").textContent = wc;
+  // ~130 palabras por minuto de narración TTS pausada
+  const mins = Math.round(wc / 130);
+  $("durationEst").innerHTML = "Duracion aprox.: <b>" + mins + " min</b>";
+}
+
+// ====== ACCIONES SECUNDARIAS ======
+function copyScript() {
+  navigator.clipboard.writeText($("scriptOutput").textContent)
+    .then(() => setStatus("scriptStatus", "Guion copiado al portapapeles.", "ok"));
+}
+function downloadScript() {
+  const blob = new Blob([$("scriptOutput").textContent], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const safe = (chosenTitleText || "guion").replace(/[^\w\s-]/g, "").trim().slice(0, 50).replace(/\s+/g, "_");
+  a.download = "SaludVital_" + safe + ".txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function copyPrompt() {
+  const full = SYSTEM_PROMPT + "\n\n" + TITLES_PROMPT;
+  navigator.clipboard.writeText(full)
+    .then(() => setStatus("cfgStatus", "Prompt maestro copiado. Pegalo en tu IA favorita.", "ok"));
+}
+
+// ====== INIT ======
+loadCfg();
+$("saveCfg").addEventListener("click", saveCfg);
+$("copyPrompt").addEventListener("click", copyPrompt);
+$("genTitles").addEventListener("click", generateTitles);
+$("genScript").addEventListener("click", generateScript);
+$("extendScript").addEventListener("click", extendScript);
+$("copyScript").addEventListener("click", copyScript);
+$("downloadScript").addEventListener("click", downloadScript);
+</script>
+</body>
+</html>
